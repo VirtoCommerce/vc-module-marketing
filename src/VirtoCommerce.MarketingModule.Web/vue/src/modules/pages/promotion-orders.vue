@@ -31,7 +31,7 @@
         always-visible
       >
         <template #body="{ data }">
-          <div class="tw-inline-flex"><VcStatus variant="info">{{ data.status }}</VcStatus></div>
+          <VcStatus variant="info">{{ data.status }}</VcStatus>
         </template>
       </VcColumn>
       <VcColumn

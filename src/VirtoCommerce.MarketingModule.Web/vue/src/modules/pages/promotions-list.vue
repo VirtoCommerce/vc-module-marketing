@@ -41,9 +41,7 @@
       >
         <!-- the same status the Status filter uses; computed from the switch and the dates, so not sortable -->
         <template #body="{ data }">
-          <div class="tw-inline-flex">
-            <VcStatus :variant="promotionStatusVariant(promotionStatus(data))">{{ $t(promotionStatusKey(promotionStatus(data))) }}</VcStatus>
-          </div>
+          <VcStatus :variant="promotionStatusVariant(promotionStatus(data))">{{ $t(promotionStatusKey(promotionStatus(data))) }}</VcStatus>
         </template>
       </VcColumn>
       <VcColumn
