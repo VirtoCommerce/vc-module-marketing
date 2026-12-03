@@ -151,9 +151,10 @@ async function reloadFirstPage() {
 }
 
 async function goTo(index: number) {
-  await closeChildren();
-  path.value = path.value.slice(0, index);
-  await reloadFirstPage();
+  await closeChildren(async () => {
+    path.value = path.value.slice(0, index);
+    await reloadFirstPage();
+  });
 }
 
 function openDetails(entry: Entry | undefined, folder: boolean) {
@@ -167,9 +168,10 @@ function openDetails(entry: Entry | undefined, folder: boolean) {
 
 async function onRowClick(entry: Entry) {
   if (entry.objectType === FOLDER) {
-    await closeChildren();
-    path.value = [...path.value, { id: entry.id!, name: entry.name ?? "" }];
-    await reloadFirstPage();
+    await closeChildren(async () => {
+      path.value = [...path.value, { id: entry.id!, name: entry.name ?? "" }];
+      await reloadFirstPage();
+    });
   } else if (pick.value) {
     if (chosen.value.has(entry.id!)) return;
     await callParent("pick", { kind: options.value?.kind, entry });
@@ -178,11 +180,12 @@ async function onRowClick(entry: Entry) {
 }
 
 async function confirmDelete(list: Entry[]) {
-  if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_CONTENT", { count: list.length })))) return;
-  await closeChildren();
-  await remove(list);
-  selection.value = [];
-  await load();
+  await closeChildren(async () => {
+    if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_CONTENT", { count: list.length })))) return;
+    await remove(list);
+    selection.value = [];
+    await load();
+  });
 }
 
 const rowActions = (entry: Entry) => [

@@ -190,11 +190,12 @@ watch(searchValue, () => pagination.setPage(1));
 watch([sortExpression, searchValue, () => pagination.skip], debounce(load, 300));
 
 async function confirmDelete(list: Promotion[]) {
-  if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_PROMOTIONS", { count: list.length })))) return;
-  await closeChildren();
-  await remove(list.map((x) => x.id!));
-  selection.value = [];
-  await load();
+  await closeChildren(async () => {
+    if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_PROMOTIONS", { count: list.length })))) return;
+    await remove(list.map((x) => x.id!));
+    selection.value = [];
+    await load();
+  });
 }
 
 

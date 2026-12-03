@@ -16,10 +16,6 @@
   width: 140px;
 }
 
-.mk-conditions .vc-card__body {
-  padding: 0;
-}
-
 .mk-list__primary {
   color: var(--neutrals-900);
 }
