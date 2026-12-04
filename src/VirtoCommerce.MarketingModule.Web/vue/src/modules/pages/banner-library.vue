@@ -142,9 +142,7 @@
         always-visible
       >
         <template #body="{ data }">
-          <div class="tw-inline-flex">
-            <VcStatus :variant="placementStatus(data).variant">{{ $t("MARKETING.LIBRARY.STATUS." + placementStatus(data).key) }}</VcStatus>
-          </div>
+          <VcStatus :variant="placementStatus(data).variant">{{ $t("MARKETING.LIBRARY.STATUS." + placementStatus(data).key) }}</VcStatus>
         </template>
       </VcColumn>
       <VcColumn
@@ -170,8 +168,8 @@ import {
   useFunctions,
   useLatestRequest,
   useLoading,
-  type GlobalFilterConfig,
   type IBladeToolbar,
+  type SearchBarField,
 } from "@vc-shell/framework";
 import { VcBlade, VcColumn, VcDataTable, VcImage, VcInput, VcPagination, VcStatus } from "@vc-shell/framework/ui";
 import { computed, ref, watch } from "vue";
@@ -220,18 +218,14 @@ const pagination = useDataTablePagination({ pageSize: PAGE_SIZE, totalCount });
 // within the dates), so a marketer sees what a site shows without opening every placement
 const placementFilter = ref<{ store?: string; showingNow?: boolean }>({});
 const stores = ref<{ id: string; name: string }[]>([]);
-// the search bar takes toggle fields, which vc-shell 2.13 does not yet type in GlobalFilterConfig
-const placementFilters = computed(
-  () =>
-    [
-      {
-        id: "store",
-        label: t("MARKETING.LIBRARY.COLUMNS.SITE"),
-        filter: { options: stores.value.map((s) => ({ value: s.id, label: s.name })) },
-      },
-      { id: "showingNow", label: t("MARKETING.LIBRARY.SHOWING_NOW"), filter: { toggle: true } },
-    ] as unknown as GlobalFilterConfig[],
-);
+const placementFilters = computed<SearchBarField[]>(() => [
+  {
+    id: "store",
+    label: t("MARKETING.LIBRARY.COLUMNS.SITE"),
+    filter: { options: stores.value.map((s) => ({ value: s.id, label: s.name })) },
+  },
+  { id: "showingNow", label: t("MARKETING.LIBRARY.SHOWING_NOW"), filter: { toggle: true } },
+]);
 
 function onPlacementFilter(event: { filters: Record<string, unknown> }) {
   placementFilter.value = {

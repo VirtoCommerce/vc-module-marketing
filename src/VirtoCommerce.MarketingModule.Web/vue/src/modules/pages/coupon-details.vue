@@ -133,9 +133,8 @@ const bladeToolbar = ref<IBladeToolbar[]>([
     disabled: computed(() => !form.canSave.value),
     async clickHandler() {
       await save();
-      form.setBaseline();
       await callParent("reload");
-      await closeSelf();
+      await closeSelf({ force: true });
     },
   },
 ]);
