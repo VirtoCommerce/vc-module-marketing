@@ -4,14 +4,24 @@ angular.module('virtoCommerce.marketingModule')
             var blade = $scope.blade;
             blade.updatePermission = 'marketing:update';
 
+            var pageSize = 100;
+
+            // Page by page: the platform rejects searches whose skip + take exceeds Crud:MaxResultWindow
+            function loadAllDynamicProperties(objectType, skip, loadedProperties, callback) {
+                dynamicPropertiesApi.search({ objectType: objectType, skip: skip, take: pageSize }, function (result) {
+                    var allProperties = loadedProperties.concat(result.results);
+                    if (result.results.length === pageSize && allProperties.length < result.totalCount) {
+                        loadAllDynamicProperties(objectType, skip + pageSize, allProperties, callback);
+                    } else {
+                        callback(allProperties);
+                    }
+                });
+            }
+
             blade.refresh = function () {
                 if (!blade.isNew) {
                     dynamicContentItemsApi.get({ id: blade.entity.id }, function (response) {
-                        dynamicPropertiesApi.search({
-                            objectType: blade.entity.objectType,
-                            take: 10000         // It is for getting all object dynamic properties
-                        }, function (dynamicPropertiesResponse) {
-                            var rawDynamicProperties = dynamicPropertiesResponse.results;
+                        loadAllDynamicProperties(blade.entity.objectType, 0, [], function (rawDynamicProperties) {
                             _.each(rawDynamicProperties, function (prop) {
                                 prop.values = [];
                                 var filteredProperty = _.find(response.dynamicProperties, function (o) { return o.id === prop.id; });
