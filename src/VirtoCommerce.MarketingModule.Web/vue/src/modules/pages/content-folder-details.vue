@@ -106,9 +106,8 @@ const bladeToolbar = ref<IBladeToolbar[]>([
     async clickHandler() {
       if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_FOLDER", { name: folder.value.name })))) return;
       await remove();
-      form.setBaseline();
       await callParent("reload");
-      await closeSelf();
+      await closeSelf({ force: true });
     },
   },
 ]);
