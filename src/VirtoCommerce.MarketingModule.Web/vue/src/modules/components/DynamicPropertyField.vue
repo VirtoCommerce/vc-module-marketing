@@ -71,8 +71,7 @@ const modelValue = computed(() => {
     const ids = own.map((v) => v.valueId).filter(Boolean) as string[];
     return base.value.multivalue ? own.map((v) => ({ id: v.valueId, alias: v.value, value: v.value })) : (ids[0] ?? null);
   }
-  // free multivalue: VcMultivalue labels text chips by `title`, number chips by `value`
-  if (base.value.multivalue) return own.map((v) => ({ ...v, title: v.value }));
+  if (base.value.multivalue) return own;
   return own[0]?.value ?? (controlType.value === "Boolean" ? false : null);
 });
 
@@ -89,7 +88,7 @@ function onChange(ev: unknown) {
       .filter(Boolean)
       .map((id) => values().find((v) => v.valueId === id) ?? { valueId: id, value: dict.find((x) => x.id === id)?.alias ?? id, valueType });
   } else if (base.value.multivalue) {
-    own = ((next as (Value & { title?: unknown })[]) ?? []).map(({ title, ...v }) => ({ ...v, value: v.value ?? title, valueType: v.valueType ?? valueType }));
+    own = ((next as Value[]) ?? []).map((v) => ({ ...v, valueType: v.valueType ?? valueType }));
   } else {
     const empty = next === null || next === undefined || next === "";
     const existing = values().find(sameLocale);

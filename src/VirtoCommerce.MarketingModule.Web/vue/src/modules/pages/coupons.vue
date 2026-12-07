@@ -154,11 +154,12 @@ const bladeToolbar = ref<IBladeToolbar[]>([
     permissions: ["marketing:delete"],
     disabled: computed(() => !selection.value.length),
     async clickHandler() {
-      if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_COUPONS", { count: selection.value.length })))) return;
-      await closeChildren();
-      await remove(selection.value.map((x) => x.id!));
-      selection.value = [];
-      await reload();
+      await closeChildren(async () => {
+        if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_COUPONS", { count: selection.value.length })))) return;
+        await remove(selection.value.map((x) => x.id!));
+        selection.value = [];
+        await reload();
+      });
     },
   },
 ]);

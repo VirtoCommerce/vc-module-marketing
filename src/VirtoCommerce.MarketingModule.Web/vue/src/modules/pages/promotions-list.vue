@@ -41,9 +41,7 @@
       >
         <!-- the same status the Status filter uses; computed from the switch and the dates, so not sortable -->
         <template #body="{ data }">
-          <div class="tw-inline-flex">
-            <VcStatus :variant="promotionStatusVariant(promotionStatus(data))">{{ $t(promotionStatusKey(promotionStatus(data))) }}</VcStatus>
-          </div>
+          <VcStatus :variant="promotionStatusVariant(promotionStatus(data))">{{ $t(promotionStatusKey(promotionStatus(data))) }}</VcStatus>
         </template>
       </VcColumn>
       <VcColumn
@@ -190,11 +188,12 @@ watch(searchValue, () => pagination.setPage(1));
 watch([sortExpression, searchValue, () => pagination.skip], debounce(load, 300));
 
 async function confirmDelete(list: Promotion[]) {
-  if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_PROMOTIONS", { count: list.length })))) return;
-  await closeChildren();
-  await remove(list.map((x) => x.id!));
-  selection.value = [];
-  await load();
+  await closeChildren(async () => {
+    if (!(await showConfirmation(t("MARKETING.ALERTS.DELETE_PROMOTIONS", { count: list.length })))) return;
+    await remove(list.map((x) => x.id!));
+    selection.value = [];
+    await load();
+  });
 }
 
 
