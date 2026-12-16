@@ -72,7 +72,8 @@
     },
     "VALIDATION": {
       "REQUIRED": "Det här fältet är obligatoriskt",
-      "CODE_PATTERN": "Koden innehåller otillåtna tecken"
+      "CODE_PATTERN": "Koden innehåller otillåtna tecken",
+      "END_BEFORE_START": "Utgångsdatumet kan inte vara tidigare än startdatumet"
     },
     "WIDGETS": {
       "COUPONS": "Kuponger",

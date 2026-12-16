@@ -72,7 +72,8 @@
     },
     "VALIDATION": {
       "REQUIRED": "此字段为必填项",
-      "CODE_PATTERN": "代码包含不允许的字符"
+      "CODE_PATTERN": "代码包含不允许的字符",
+      "END_BEFORE_START": "到期日期不能早于开始日期"
     },
     "WIDGETS": {
       "COUPONS": "优惠券",
