@@ -69,6 +69,9 @@
         "toolbar": {
           "coupons": "Gutscheine"
         },
+        "validations": {
+          "expiration-date": "Das Ablaufdatum darf nicht vor dem Startdatum liegen"
+        },
         "cannot-be-saved": "Sie sind derzeit auf den Umfang der Geschäfte beschränkt, und die ausgewählte Promotion ist mehreren Geschäften zugewiesen. Das Bearbeiten dieser Promotion ist nicht erlaubt"
       },
       "coupon-detail": {
