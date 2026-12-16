@@ -59,6 +59,9 @@
         "toolbar": {
           "coupons": "Cupones"
         },
+        "validations": {
+          "expiration-date": "La fecha de vencimiento no puede ser anterior a la fecha de inicio"
+        },
         "cannot-be-saved": "Tu alcance actual está limitado a tiendas, y la promoción seleccionada está asignada a varias tiendas. No se permite la edición de esta promoción."
       },
       "coupon-detail": {

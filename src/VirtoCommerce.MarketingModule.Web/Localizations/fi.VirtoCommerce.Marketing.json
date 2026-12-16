@@ -59,6 +59,9 @@
         "toolbar": {
           "coupons": "Kupongit"
         },
+        "validations": {
+          "expiration-date": "Päättymispäivä ei voi olla aikaisempi kuin alkamispäivä"
+        },
         "cannot-be-saved": "Olet tällä hetkellä rajoitettu kauppojen laajuuteen, ja valittu kampanja on määritetty useille kaupoille. Tämän kampanjan muokkaaminen ei ole sallittua"
       },
       "coupon-detail": {

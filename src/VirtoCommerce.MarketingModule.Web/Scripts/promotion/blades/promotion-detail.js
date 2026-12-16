@@ -123,11 +123,18 @@ angular.module('virtoCommerce.marketingModule')
 
         $scope.setForm = function (form) { $scope.formScope = form; };
 
+        // Both dates are optional; when both are set, the expiration date must not be earlier than the start date.
+        $scope.isEndDateValid = function () {
+            var entity = blade.currentEntity;
+            return !entity || !entity.startDate || !entity.endDate || new Date(entity.endDate) >= new Date(entity.startDate);
+        };
+
         $scope.isValid = function () {
             return isDirty()
                 && $scope.formScope
                 && $scope.formScope.$valid
-                && $scope.validateStores();
+                && $scope.validateStores()
+                && $scope.isEndDateValid();
             //&& (!blade.currentEntity.dynamicExpression;
             //    || (blade.currentEntity.dynamicExpression.children[0].children.length > 0
             //        && blade.currentEntity.dynamicExpression.children[3].children.length > 0));

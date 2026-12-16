@@ -59,6 +59,9 @@
         "toolbar": {
           "coupons": "优惠券"
         },
+        "validations": {
+          "expiration-date": "到期日期不能早于开始日期"
+        },
         "cannot-be-saved": "您当前受限于商店范围，所选促销活动已分配给多个商店。不允许编辑此促销活动"
       },
       "coupon-detail": {
