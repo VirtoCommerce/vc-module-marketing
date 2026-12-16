@@ -129,6 +129,11 @@ angular.module('virtoCommerce.marketingModule')
             return !entity || !entity.startDate || !entity.endDate || new Date(entity.endDate) >= new Date(entity.startDate);
         };
 
+        // The datepicker's min-date needs a Date object; a loaded promotion carries startDate as a string.
+        $scope.$watch('blade.currentEntity.startDate', function (value) {
+            $scope.endMinDate = value ? new Date(value) : undefined;
+        });
+
         $scope.isValid = function () {
             return isDirty()
                 && $scope.formScope
