@@ -125,11 +125,12 @@
                   <div class="form-group __info list">
                     <label class="form-label __info list">{{ 'marketing.blades.promotion-detail.labels.expiration-date' | translate }}</label>
                     <div class="form-input __calendar">
-                      <input placeholder="{{ 'marketing.blades.promotion-detail.placeholders.expiration-date' | translate }}" ng-model="blade.currentEntity.endDate" datepicker-popup="" is-open="datepickers.end" />
+                      <input placeholder="{{ 'marketing.blades.promotion-detail.placeholders.expiration-date' | translate }}" ng-model="blade.currentEntity.endDate" datepicker-popup="" name="endDate" is-open="datepickers.end" min-date="blade.currentEntity.startDate" ng-class="{'ng-invalid': !isEndDateValid()}" />
                       <button class="btn" type="button" ng-click="open($event,'end')">
                         <i class="btn-ico fa fa-calendar"></i>
                       </button>
                     </div>
+                    <div class="form-error" ng-if="!isEndDateValid()">{{ 'marketing.blades.promotion-detail.validations.expiration-date' | translate }}</div>
                     <div class="list-descr">{{ 'marketing.blades.promotion-detail.descr.expiration-date' | translate }}</div>
                   </div>
                 </div>

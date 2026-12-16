@@ -69,6 +69,9 @@
         "toolbar": {
           "coupons": "Kuponger"
         },
+        "validations": {
+          "expiration-date": "Utløpsdatoen kan ikke være tidligere enn startdatoen"
+        },
         "cannot-be-saved": "Du er for øyeblikket begrenset til omfanget av butikkene, og den valgte kampanjen er tilordnet flere butikker. Redigering av denne kampanjen er ikke tillatt"
       },
       "coupon-detail": {
