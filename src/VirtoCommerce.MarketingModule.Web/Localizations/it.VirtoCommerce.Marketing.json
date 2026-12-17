@@ -69,6 +69,9 @@
         "toolbar": {
           "coupons": "Coupon"
         },
+        "validations": {
+          "expiration-date": "La data di scadenza non può essere precedente alla data di inizio"
+        },
         "cannot-be-saved": "Attualmente sei limitato all'ambito dei negozi e la promozione selezionata è assegnata a più negozi. Non è consentito modificare questa promozione"
       },
       "coupon-detail": {

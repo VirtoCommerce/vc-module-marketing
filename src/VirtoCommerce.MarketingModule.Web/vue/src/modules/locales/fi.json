@@ -72,7 +72,8 @@
     },
     "VALIDATION": {
       "REQUIRED": "Tämä kenttä on pakollinen",
-      "CODE_PATTERN": "Koodi sisältää merkkejä, jotka eivät ole sallittuja"
+      "CODE_PATTERN": "Koodi sisältää merkkejä, jotka eivät ole sallittuja",
+      "END_BEFORE_START": "Päättymispäivä ei voi olla aikaisempi kuin alkamispäivä"
     },
     "WIDGETS": {
       "COUPONS": "Kupongit",

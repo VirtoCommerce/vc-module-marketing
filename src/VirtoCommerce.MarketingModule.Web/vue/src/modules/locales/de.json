@@ -72,7 +72,8 @@
     },
     "VALIDATION": {
       "REQUIRED": "Dieses Feld ist erforderlich",
-      "CODE_PATTERN": "Der Code enthält unzulässige Zeichen"
+      "CODE_PATTERN": "Der Code enthält unzulässige Zeichen",
+      "END_BEFORE_START": "Das Ablaufdatum darf nicht vor dem Startdatum liegen"
     },
     "WIDGETS": {
       "COUPONS": "Gutscheine",

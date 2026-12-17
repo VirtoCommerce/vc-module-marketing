@@ -72,7 +72,8 @@
     },
     "VALIDATION": {
       "REQUIRED": "この項目は必須です",
-      "CODE_PATTERN": "コードに使用できない文字が含まれています"
+      "CODE_PATTERN": "コードに使用できない文字が含まれています",
+      "END_BEFORE_START": "有効期限を開始日より前にすることはできません"
     },
     "WIDGETS": {
       "COUPONS": "クーポン",
