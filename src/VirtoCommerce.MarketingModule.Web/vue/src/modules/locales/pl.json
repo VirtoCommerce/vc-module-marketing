@@ -72,7 +72,8 @@
     },
     "VALIDATION": {
       "REQUIRED": "To pole jest wymagane",
-      "CODE_PATTERN": "Kod zawiera niedozwolone znaki"
+      "CODE_PATTERN": "Kod zawiera niedozwolone znaki",
+      "END_BEFORE_START": "Data wygaśnięcia nie może być wcześniejsza niż data rozpoczęcia"
     },
     "WIDGETS": {
       "COUPONS": "Kupony",

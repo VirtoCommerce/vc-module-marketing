@@ -49,6 +49,7 @@
               :label="$t('MARKETING.PAGES.PROMOTION.FIELDS.END')"
               :hint="$t('MARKETING.PAGES.PROMOTION.FIELDS.END_HINT')"
               clearable
+              :error-message="endDateError"
               :disabled="readonly"
             />
           </VcCol>
@@ -259,10 +260,13 @@ const loading = useLoading(itemLoading, saveLoading);
 
 const nameError = computed(() => (form.isReady.value && !item.value.name?.trim() ? t("MARKETING.VALIDATION.REQUIRED") : undefined));
 const errors = computed(() => treeErrors(item.value.dynamicExpression as never));
+// both dates are optional; an expiration equal to the start is valid
+const datesValid = computed(() => !item.value.startDate || !item.value.endDate || new Date(item.value.endDate) >= new Date(item.value.startDate));
+const endDateError = computed(() => (form.isReady.value && !datesValid.value ? t("MARKETING.VALIDATION.END_BEFORE_START") : undefined));
 
 const form = useBladeForm({
   data: item,
-  canSaveOverride: computed(() => !!item.value.name?.trim() && !errors.value.length),
+  canSaveOverride: computed(() => !!item.value.name?.trim() && !errors.value.length && datesValid.value),
   closeConfirmMessage: computed(() => t("MARKETING.ALERTS.CLOSE_CONFIRMATION")),
 });
 

@@ -72,7 +72,8 @@
     },
     "VALIDATION": {
       "REQUIRED": "Este campo é obrigatório",
-      "CODE_PATTERN": "O código contém caracteres não permitidos"
+      "CODE_PATTERN": "O código contém caracteres não permitidos",
+      "END_BEFORE_START": "A data de expiração não pode ser anterior à data de início"
     },
     "WIDGETS": {
       "COUPONS": "Cupons",
