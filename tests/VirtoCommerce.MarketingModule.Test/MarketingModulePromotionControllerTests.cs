@@ -201,7 +201,7 @@ public class MarketingModulePromotionControllerTests
     }
 
     [Fact]
-    public async Task GetCoupon_CouponNotFound_ReturnNotFound()
+    public async Task GetCoupon_CouponNotFound_ReturnEmptyResult()
     {
         // Arrange
         SetupAuthorization(AuthorizationResult.Success());
@@ -211,7 +211,22 @@ public class MarketingModulePromotionControllerTests
         var actual = await _controller.GetCoupon("1");
 
         // Assert
-        actual.Result.Should().BeOfType<NotFoundResult>();
+        actual.Result.Should().BeOfType<OkObjectResult>();
+        actual.ExtractFromOkResult().Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetCoupon_CouponNotFoundAndAuthorizationFailed_ReturnForbid()
+    {
+        // Arrange
+        SetupAuthorization(AuthorizationResult.Failed());
+        SetupCoupons();
+
+        // Act
+        var actual = await _controller.GetCoupon("1");
+
+        // Assert
+        actual.Result.Should().BeOfType<ForbidResult>();
     }
 
     private void SetupAuthorization(AuthorizationResult result)

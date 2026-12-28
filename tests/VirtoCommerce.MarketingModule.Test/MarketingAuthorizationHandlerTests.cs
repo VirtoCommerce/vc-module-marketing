@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
@@ -76,6 +77,26 @@ public class MarketingAuthorizationHandlerTests
         var succeeded = await AuthorizeAsync(criteria, GetPermissionClaim(), limitedPermissionsClaim);
 
         succeeded.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task UnknownCoupon_WithoutPermission_Denied()
+    {
+        var succeeded = await AuthorizeAsync(Array.Empty<Coupon>());
+
+        succeeded.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task UnknownCoupon_WithStoreScope_Allowed()
+    {
+        _promotionService
+            .Setup(x => x.GetAsync(It.IsAny<IList<string>>(), It.IsAny<string>(), It.IsAny<bool>()))
+            .ReturnsAsync([]);
+
+        var succeeded = await AuthorizeAsync(Array.Empty<Coupon>(), GetPermissionClaim("store-1"));
+
+        succeeded.Should().BeTrue();
     }
 
     [Theory]

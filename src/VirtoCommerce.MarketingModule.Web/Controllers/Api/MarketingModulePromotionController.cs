@@ -217,12 +217,9 @@ public class MarketingModulePromotionController(
     public async Task<ActionResult<Coupon>> GetCoupon(string id)
     {
         var coupon = await couponService.GetNoCloneAsync(id);
-        if (coupon is null)
-        {
-            return NotFound();
-        }
 
-        Coupon[] resource = [coupon];
+        // The response for an unknown id is successful and empty, but it needs the same permission
+        Coupon[] resource = coupon is null ? [] : [coupon];
         var authorizationResult = await authorizationService.AuthorizeAsync(
             User, resource, new MarketingAuthorizationRequirement(Permissions.Read, checkAllScopes: false));
         if (!authorizationResult.Succeeded)
