@@ -62,6 +62,11 @@ public class CouponSearchService(
             query = query.Where(x => criteria.Codes.Contains(x.Code));
         }
 
+        if (!criteria.StoreIds.IsNullOrEmpty())
+        {
+            query = query.Where(x => !x.Promotion.Stores.Any() || x.Promotion.Stores.Any(s => criteria.StoreIds.Contains(s.StoreId)));
+        }
+
         return query;
     }
 
