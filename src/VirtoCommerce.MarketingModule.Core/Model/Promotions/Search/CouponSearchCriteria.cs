@@ -42,5 +42,11 @@ namespace VirtoCommerce.MarketingModule.Core.Model.Promotions.Search
                 _promotionIds = value;
             }
         }
+
+        /// <summary>
+        /// Returns only coupons of promotions that belong to these stores or have no stores.
+        /// No restriction by store if the list is empty.
+        /// </summary>
+        public IList<string> StoreIds { get; set; }
     }
 }

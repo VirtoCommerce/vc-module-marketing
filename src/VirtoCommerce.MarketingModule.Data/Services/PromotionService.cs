@@ -47,6 +47,14 @@ public class PromotionService(
         return ((IMarketingRepository)repository).GetPromotionsByIdsAsync(ids);
     }
 
+    protected override void ClearSearchCache(IList<Promotion> models)
+    {
+        base.ClearSearchCache(models);
+
+        // Coupon search can filter by the stores of the coupon's promotion
+        GenericSearchCachingRegion<Coupon>.ExpireRegion();
+    }
+
     [Obsolete("Use ClearCache(IList<Promotion> models)", DiagnosticId = "VC0011", UrlFormat = "https://docs.virtocommerce.org/products/products-virto3-versions")]
     protected virtual void ClearCache(string[] promotionIds)
     {
