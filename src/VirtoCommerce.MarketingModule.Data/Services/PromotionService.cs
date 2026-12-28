@@ -6,6 +6,7 @@ using VirtoCommerce.MarketingModule.Core.Model.Promotions;
 using VirtoCommerce.MarketingModule.Core.Services;
 using VirtoCommerce.MarketingModule.Data.Model;
 using VirtoCommerce.MarketingModule.Data.Repositories;
+using VirtoCommerce.Platform.Caching;
 using VirtoCommerce.Platform.Core.Caching;
 using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Core.Events;
@@ -24,5 +25,13 @@ public class PromotionService(
     protected override Task<IList<PromotionEntity>> LoadEntities(IRepository repository, IList<string> ids, string responseGroup)
     {
         return ((IMarketingRepository)repository).GetPromotionsByIdsAsync(ids);
+    }
+
+    protected override void ClearSearchCache(IList<Promotion> models)
+    {
+        base.ClearSearchCache(models);
+
+        // Coupon search can filter by the stores of the coupon's promotion
+        GenericSearchCachingRegion<Coupon>.ExpireRegion();
     }
 }
