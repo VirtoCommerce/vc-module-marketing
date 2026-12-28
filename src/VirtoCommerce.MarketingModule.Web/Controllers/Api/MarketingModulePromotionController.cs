@@ -187,6 +187,14 @@ public class MarketingModulePromotionController(
     [Route("coupons/search")]
     public async Task<ActionResult<CouponSearchResult>> SearchCoupons([FromBody] CouponSearchCriteria criteria)
     {
+        //Scope bound ACL filtration
+        var authorizationResult = await authorizationService.AuthorizeAsync(
+            User, criteria, new MarketingAuthorizationRequirement(Permissions.Read, checkAllScopes: true));
+        if (!authorizationResult.Succeeded)
+        {
+            return Forbid();
+        }
+
         var searchResult = await couponSearchService.SearchAsync(criteria);
 
         // Actualize TotalUsage field 
@@ -209,6 +217,18 @@ public class MarketingModulePromotionController(
     public async Task<ActionResult<Coupon>> GetCoupon(string id)
     {
         var coupon = await couponService.GetNoCloneAsync(id);
+        if (coupon is null)
+        {
+            return NotFound();
+        }
+
+        Coupon[] resource = [coupon];
+        var authorizationResult = await authorizationService.AuthorizeAsync(
+            User, resource, new MarketingAuthorizationRequirement(Permissions.Read, checkAllScopes: false));
+        if (!authorizationResult.Succeeded)
+        {
+            return Forbid();
+        }
 
         return Ok(coupon);
     }

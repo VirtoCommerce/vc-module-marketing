@@ -50,6 +50,11 @@ public sealed class MarketingAuthorizationHandler(
                 criteria.StoreIds = allowedStoreIds;
                 context.Succeed(requirement);
                 break;
+            // An empty store list means "no restriction" for the search, so it must not get there
+            case CouponSearchCriteria criteria when allowedStoreIds.Length > 0:
+                criteria.StoreIds = allowedStoreIds;
+                context.Succeed(requirement);
+                break;
             case DynamicPromotion promotion:
                 if (StoreInScope(promotion.StoreIds.ToArray(), allowedStoreIds, requirement.CheckAllScopes))
                 {

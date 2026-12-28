@@ -4,6 +4,7 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 using FluentAssertions;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 using VirtoCommerce.AssetsModule.Core.Assets;
 using VirtoCommerce.MarketingModule.Core.Model.Promotions;
@@ -24,6 +25,7 @@ public class MarketingModulePromotionControllerTests
     private readonly Mock<IPromotionService> _mockPromotion;
     private readonly Mock<IPromotionSearchService> _mockPromotionSearch;
     private readonly Mock<Func<IMarketingRepository>> _mockRepositoryFactory;
+    private readonly Mock<ICouponService> _mockCoupon;
     private readonly Mock<ICouponSearchService> _mockCouponSearch;
     private readonly Mock<IAuthorizationService> _mockAuthorization;
 
@@ -35,12 +37,13 @@ public class MarketingModulePromotionControllerTests
         _mockPromotion = new Mock<IPromotionService>();
         _mockPromotionSearch = new Mock<IPromotionSearchService>();
         _mockRepositoryFactory = new Mock<Func<IMarketingRepository>>();
+        _mockCoupon = new Mock<ICouponService>();
         _mockCouponSearch = new Mock<ICouponSearchService>();
         _mockAuthorization = new Mock<IAuthorizationService>();
 
         _controller = new MarketingModulePromotionController(
             promotionService: _mockPromotion.Object,
-            couponService: new Mock<ICouponService>().Object,
+            couponService: _mockCoupon.Object,
             promoEvaluator: new Mock<IMarketingPromoEvaluator>().Object,
             promoSearchService: _mockPromotionSearch.Object,
             userNameResolver: new Mock<IUserNameResolver>().Object,
@@ -137,6 +140,8 @@ public class MarketingModulePromotionControllerTests
         var coupons = new List<Coupon> { new() { Id = id, Code = "test" } };
         CouponEntity[] testCouponEntity = [new() { Id = id, Code = "test" }];
 
+        SetupAuthorization(AuthorizationResult.Success());
+
         _mockCouponSearch
             .Setup(x => x.SearchAsync(It.IsAny<CouponSearchCriteria>(), It.IsAny<bool>()))
             .ReturnsAsync(new CouponSearchResult { Results = coupons });
@@ -151,6 +156,76 @@ public class MarketingModulePromotionControllerTests
 
         // Assert
         result.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task SearchCoupons_AuthorizationFailed_ReturnForbidWithoutSearch()
+    {
+        // Arrange
+        SetupAuthorization(AuthorizationResult.Failed());
+
+        // Act
+        var actual = await _controller.SearchCoupons(new CouponSearchCriteria());
+
+        // Assert
+        actual.Result.Should().BeOfType<ForbidResult>();
+        _mockCouponSearch.Verify(x => x.SearchAsync(It.IsAny<CouponSearchCriteria>(), It.IsAny<bool>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task GetCoupon_AuthorizationSuccess_ReturnCoupon()
+    {
+        // Arrange
+        SetupAuthorization(AuthorizationResult.Success());
+        SetupCoupons(new Coupon { Id = "1", Code = "test" });
+
+        // Act
+        var actual = await _controller.GetCoupon("1");
+
+        // Assert
+        actual.ExtractFromOkResult().Code.Should().Be("test");
+    }
+
+    [Fact]
+    public async Task GetCoupon_AuthorizationFailed_ReturnForbid()
+    {
+        // Arrange
+        SetupAuthorization(AuthorizationResult.Failed());
+        SetupCoupons(new Coupon { Id = "1", Code = "test" });
+
+        // Act
+        var actual = await _controller.GetCoupon("1");
+
+        // Assert
+        actual.Result.Should().BeOfType<ForbidResult>();
+    }
+
+    [Fact]
+    public async Task GetCoupon_CouponNotFound_ReturnNotFound()
+    {
+        // Arrange
+        SetupAuthorization(AuthorizationResult.Success());
+        SetupCoupons();
+
+        // Act
+        var actual = await _controller.GetCoupon("1");
+
+        // Assert
+        actual.Result.Should().BeOfType<NotFoundResult>();
+    }
+
+    private void SetupAuthorization(AuthorizationResult result)
+    {
+        _mockAuthorization
+            .Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
+            .ReturnsAsync(result);
+    }
+
+    private void SetupCoupons(params Coupon[] coupons)
+    {
+        _mockCoupon
+            .Setup(x => x.GetAsync(It.IsAny<IList<string>>(), It.IsAny<string>(), It.IsAny<bool>()))
+            .ReturnsAsync(coupons);
     }
 
     private static IList<Promotion> GetTestPromotions()
